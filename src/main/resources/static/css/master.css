@@ -1,0 +1,23 @@
+body {
+    padding-bottom: 3em;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.page-header {
+    margin: 1.5em 0 1em;
+}
+
+.flash-message {
+    margin-top: 1em;
+}
+
+table.students-table th {
+    white-space: nowrap;
+}
+
+.search-form {
+    margin: 1em 0;
+}

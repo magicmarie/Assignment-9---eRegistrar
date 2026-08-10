@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootswatch/4.1.2/flatly/bootstrap.min.css" rel="stylesheet"
+          crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/master.css}">
+    <title th:text="${formTitle}">eRegistrar - Student Form</title>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<div class="container">
+    <div class="page-header">
+        <h2 th:text="${formTitle}"></h2>
+        <hr/>
+    </div>
+
+    <form th:object="${student}"
+          th:action="${student.studentId} != null ? @{/eregistrar/students/{id}(id=${student.studentId})} : @{/eregistrar/students}"
+          method="post" class="col-md-6">
+
+        <div class="form-group">
+            <label for="studentNumber">Student Number</label>
+            <input type="text" class="form-control" id="studentNumber" th:field="*{studentNumber}"
+                   placeholder="000-61-0001">
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('studentNumber')}"
+                   th:errors="*{studentNumber}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" class="form-control" id="firstName" th:field="*{firstName}" placeholder="Anna">
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('firstName')}"
+                   th:errors="*{firstName}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="middleName">Middle Name</label>
+            <input type="text" class="form-control" id="middleName" th:field="*{middleName}">
+        </div>
+
+        <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" class="form-control" id="lastName" th:field="*{lastName}" placeholder="Smith">
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('lastName')}"
+                   th:errors="*{lastName}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="cgpa">CGPA</label>
+            <input type="number" step="0.01" min="0" max="4" class="form-control" id="cgpa" th:field="*{cgpa}"
+                   placeholder="3.78">
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('cgpa')}" th:errors="*{cgpa}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="enrollmentDate">Enrollment Date</label>
+            <input type="date" class="form-control" id="enrollmentDate" th:field="*{enrollmentDate}">
+            <small class="form-text text-danger" th:if="${#fields.hasErrors('enrollmentDate')}"
+                   th:errors="*{enrollmentDate}"></small>
+        </div>
+
+        <div class="form-group">
+            <label class="d-block">International Student?</label>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="internationalYes" th:field="*{isInternational}"
+                       value="Yes">
+                <label class="form-check-label" for="internationalYes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="internationalNo" th:field="*{isInternational}"
+                       value="No">
+                <label class="form-check-label" for="internationalNo">No</label>
+            </div>
+            <small class="form-text text-danger d-block" th:if="${#fields.hasErrors('isInternational')}"
+                   th:errors="*{isInternational}"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary" href="/eregistrar/students">Cancel</a>
+    </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
